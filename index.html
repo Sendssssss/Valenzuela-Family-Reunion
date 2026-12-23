@@ -1,135 +1,292 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2709
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\deftab560
-\pard\pardeftab560\slleading20\pardirnatural\partightenfactor0
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valenzuela Family Reunion 2026</title>
+    <style>
+        :root {
+            --primary: #b91c1c;
+            --secondary: #15803d;
+            --accent: #d97706;
+            --bg: #faf8f5;
+            --text: #1f2937;
+            --muted: #6b7280;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #166534 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px 80px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            line-height: 1.2;
+        }
+        header p {
+            font-size: 1.1rem;
+            margin-top: 12px;
+            opacity: 0.95;
+        }
+        .container {
+            max-width: 680px;
+            margin: -45px auto 40px;
+            padding: 0 16px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f3f4f6;
+        }
+        h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #fef3c7;
+            padding-bottom: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        .info-item {
+            background: #fffbeb;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+        .info-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .info-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .swatch {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid #d1d5db;
+            vertical-align: middle;
+        }
+        .swatch-white {
+            background-color: #ffffff;
+        }
+        .swatch-cream {
+            background-color: #f5f5dc;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn {
+            flex: 1;
+            min-width: 200px;
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 13px 20px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .btn-green {
+            background-color: var(--secondary);
+        }
+        .btn-outline {
+            background-color: white;
+            color: var(--text);
+            border: 1px solid #d1d5db;
+        }
+        ul.schedule {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul.schedule li {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        ul.schedule li:last-child {
+            border-bottom: none;
+        }
+        .time {
+            font-weight: 700;
+            color: var(--primary);
+            width: 95px;
+            flex-shrink: 0;
+        }
+        .activity {
+            color: var(--text);
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        @media (min-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .full-width {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
 
-\f0\fs26 \cf0 <!DOCTYPE html>\
-<html lang="tl">\
-<head>\
-    <meta charset="UTF-8">\
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
-    <title>Pamilya Reunion 2026</title>\
-    <style>\
-        body \{\
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\
-            margin: 0;\
-            padding: 0;\
-            background-color: #fdf8f5;\
-            color: #333;\
-            line-height: 1.6;\
-        \}\
-        header \{\
-            background: linear-gradient(135deg, #d9534f, #f0ad4e);\
-            color: white;\
-            text-align: center;\
-            padding: 50px 20px;\
-        \}\
-        header h1 \{\
-            margin: 0;\
-            font-size: 2.5em;\
-        \}\
-        header p \{\
-            font-size: 1.2em;\
-            margin-top: 10px;\
-        \}\
-        .container \{\
-            max-width: 700px;\
-            margin: 20px auto;\
-            padding: 20px;\
-            background: white;\
-            border-radius: 12px;\
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);\
-        \}\
-        h2 \{\
-            color: #d9534f;\
-            border-bottom: 2px solid #f0ad4e;\
-            padding-bottom: 5px;\
-        \}\
-        .details-box \{\
-            background: #fff9f2;\
-            padding: 15px;\
-            border-radius: 8px;\
-            margin-bottom: 20px;\
-        \}\
-        .btn \{\
-            display: inline-block;\
-            background-color: #d9534f;\
-            color: white;\
-            padding: 12px 24px;\
-            text-decoration: none;\
-            border-radius: 6px;\
-            font-weight: bold;\
-            margin-top: 10px;\
-            text-align: center;\
-        \}\
-        .btn-secondary \{\
-            background-color: #5bc0de;\
-        \}\
-        ul.schedule \{\
-            list-style: none;\
-            padding: 0;\
-        \}\
-        ul.schedule li \{\
-            padding: 10px 0;\
-            border-bottom: 1px solid #eee;\
-        \}\
-        ul.schedule li strong \{\
-            color: #d9534f;\
-            display: inline-block;\
-            width: 100px;\
-        \}\
-        footer \{\
-            text-align: center;\
-            padding: 20px;\
-            font-size: 0.9em;\
-            color: #777;\
-        \}\
-    </style>\
-</head>\
-<body>\
-\
-    <header>\
-        <h1>Pamilya [Valenzuela] Grand Reunion 2026</h1>\
-        <p>"Sama-sama, Masaya, Pamilyang Nagkakaisa!"</p>\
-    </header>\
-\
-    <div class="container">\
-        <h2>\uc0\u55357 \u56517  Kailan at Saan?</h2>\
-        <div class="details-box">\
-            <p><strong>Petsa:</strong> Disyembre 24, 2026 (Lunes)</p>\
-            <p><strong>Oras:</strong> 7:00 AM - 6:00 PM</p>\
-            <p><strong>Lugar:</strong> [Alagad ni Maria Seminary], [Antipolo City]</p>\
-            <p><strong>Theme / Dress Code:</strong> Tropical / White or Cream</p>\
-            \
-            <!-- Palitan ang '#' ng actual Google Maps link -->\
-            <a href="https://www.alagadnimaria.org/antipolo" target="_blank" class="btn btn-secondary">\uc0\u55357 \u56525  Buksan sa Google Maps</a>\
-        </div>\
-\
-        <h2>\uc0\u9200  Programa / Schedule</h2>\
-        <ul class="schedule">\
-            <li><strong>8:00 AM</strong> Registration at Almusal</li>\
-            <li><strong>10:00 AM</strong> Opening Prayer at Welcome Remarks</li>\
-            <li><strong>10:30 AM</strong> Palaro para sa mga Bata at Matatanda</li>\
-            <li><strong>12:00 PM</strong> Tanghalian (Boodle Fight / Potluck)</li>\
-            <li><strong>2:00 PM</strong> Family Talent Show at Raffle</li>\
-            <li><strong>4:00 PM</strong> Picture Taking at Swimming</li>\
-            <li><strong>5:30 PM</strong> Closing Remarks at Uwian</li>\
-        </ul>\
-\
-        <h2>\uc0\u55356 \u57202  Ambagan / Potluck & RSVP</h2>\
-        <p>Para malaman kung ilan ang makakapunta at kung ano ang dadalhing pagkain, paki-sagutan ang aming form bago mag-Disyembre 25:</p>\
-        \
-        <!-- Palitan ang '#' ng actual Google Form link -->\
-        <a href="#" target="_blank" class="btn">\uc0\u9989  Mag-RSVP Dito</a>\
-    </div>\
-\
-    <footer>\
-        <p>Kita-kits mga kapamilya! Para sa katanungan, mag-message sa ating Family GC.</p>\
-    </footer>\
-\
-</body>\
-</html>\
-}
+    <header>
+        <div class="badge">Christmas Eve Gathering</div>
+        <h1>Valenzuela Family Reunion 2026</h1>
+        <p>"Paskong Pinoy: Sama-sama, Masaya, Pamilyang Nagkakaisa!"</p>
+    </header>
+
+    <div class="container">
+        <!-- Detalye ng Event -->
+        <div class="card">
+            <h2>&#128197; Detalye ng Pagtitipon</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Petsa</div>
+                    <div class="info-value">December 24, 2026</div>
+                    <div class="info-sub">Huwebes (Bisperas ng Pasko)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Oras</div>
+                    <div class="info-value">7:00 AM &ndash; 5:00 PM</div>
+                    <div class="info-sub">Whole Day Fellowship</div>
+                </div>
+                <div class="info-item full-width">
+                    <div class="info-label">Dress Code</div>
+                    <div class="info-value">
+                        White or Cream
+                        <span class="swatch swatch-white" title="White"></span>
+                        <span class="swatch swatch-cream" title="Cream"></span>
+                    </div>
+                    <div class="info-sub">Maayos at komportableng kasuotan (angkop sa seminaryo)</div>
+                </div>
+                <div class="info-item full-width">
+                    <div class="info-label">Lugar / Venue</div>
+                    <div class="info-value">Alagad ni Maria Seminary</div>
+                    <div class="info-sub">Bayugo-Buliran Rd., Brgy. San Isidro, Antipolo City, 1870 Rizal</div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a href="https://google.com" target="_blank" class="btn btn-green">&#128205; Buksan sa Google Maps</a>
+                <a href="https://alagadnimaria.org" target="_blank" class="btn btn-outline">&#127968; Tingnan ang Venue Website</a>
+            </div>
+        </div>
+
+        <!-- Programa -->
+        <div class="card">
+            <h2>&#9200; Programa / Schedule</h2>
+            <ul class="schedule">
+                <li>
+                    <span class="time">7:00 AM</span>
+                    <span class="activity">Arrival, Registration at Almusal</span>
+                </li>
+                <li>
+                    <span class="time">8:30 AM</span>
+                    <span class="activity">Thanksgiving Mass / Opening Prayer</span>
+                </li>
+                <li>
+                    <span class="time">10:00 AM</span>
+                    <span class="activity">Welcome Remarks at Family Roll Call</span>
+                </li>
+                <li>
+                    <span class="time">10:30 AM</span>
+                    <span class="activity">Palaro para sa mga Bata at Matatanda</span>
+                </li>
+                <li>
+                    <span class="time">12:00 PM</span>
+                    <span class="activity">Tanghalian (Salo-salo / Potluck)</span>
+                </li>
+                <li>
+                    <span class="time">1:30 PM</span>
+                    <span class="activity">Christmas Presentation, Exchange Gift at Raffle</span>
+                </li>
+                <li>
+                    <span class="time">4:00 PM</span>
+                    <span class="activity">Family Picture Taking at Merienda</span>
+                </li>
+                <li>
+                    <span class="time">5:00 PM</span>
+                    <span class="activity">Closing Prayer at Uwian (Para sa Noche Buena)</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- RSVP & Paalala -->
+        <div class="card">
+            <h2>&#127873; Paalala at Attendance (RSVP)</h2>
+            <p>Mangyaring magsuot ng <strong>White o Cream</strong> na maayos at komportableng damit para sa ating Misa at picture taking. Huwag kalimutang kumpirmahin ang iyong pagdalo para sa bilang ng pagkain.</p>
+            <div class="btn-group">
+                <!-- Palitan ang '#' ng actual Google Form link kung meron -->
+                <a href="#" target="_blank" class="btn">&#9989; Kumpirmahin ang Pagdalo (RSVP)</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Kita-kits mga kapamilya sa Antipolo! Maligayang Pasko sa ating lahat.</p>
+    </footer>
+
+</body>
+</html>
