@@ -295,3 +295,37 @@
                 <strong>7:00 AM &ndash; 5:00 PM</strong>
             </p>
             <a href="https://google.com" target="_blank" class="btn-outline">View Location</a>
+
+            (function() {
+const targetDate = new Date("2026-12-24T07:00:00+08:00").getTime();
+function updateCountdown() {
+const now = new Date().getTime();
+const diff = targetDate - now;
+if (diff <= 0) {
+document.getElementById("countdown").innerHTML =
+'IT'S REUNION DAY!';
+return;
+}
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+document.getElementById("days").textContent = String(days).padStart(2, '0');
+document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+e.preventDefault();
+const fname = document.getElementById("fname").value;
+const status = document.querySelector('input[name="attending"]:checked').value;
+const msg = document.getElementById("rsvp-msg");
+msg.style.display = "block";
+msg.innerHTML = "Salamat, " + fname + "! Na-record na ang iyong sagot (" + status + "). Kita-kits sa December 24!";
+this.reset();
+});
+})();
+
+
