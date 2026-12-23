@@ -268,6 +268,98 @@ document.getElementById("rsvpForm").addEventListener("submit", function(e) {
         done();
     }
 });
+</script><script>
+const API_URL = "ILAGAY_ANG_NPOINT_URL_DITO";
+
+var target = new Date("2026-12-24T07:00:00+08:00").getTime();
+function tick() {
+    var d = target - new Date().getTime();
+    if (d <= 0) {
+        document.getElementById("countdown").innerHTML = '<p style="font-family:\'Cormorant Garamond\',serif;font-size:2rem;letter-spacing:3px;">IT IS REUNION DAY!</p>';
+        return;
+    }
+    document.getElementById("days").textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
+    document.getElementById("hours").textContent = String(Math.floor((d % 86400000) / 3600000)).padStart(2, '0');
+    document.getElementById("minutes").textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, '0');
+    document.getElementById("seconds").textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, '0');
+}
+tick();
+setInterval(tick, 1000);
+
+var guestList = [];
+function renderList() {
+    var going = guestList.filter(function(g) { return g.status === "Going"; });
+    var maybe = guestList.filter(function(g) { return g.status === "Maybe"; });
+    var notGoing = guestList.filter(function(g) { return g.status === "Not Going"; });
+    var totalPax = going.reduce(function(sum, g) { return sum + parseInt(g.count || 1, 10); }, 0);
+    document.getElementById("count-going").textContent = totalPax + " pax";
+    document.getElementById("count-maybe").textContent = maybe.length;
+    document.getElementById("count-not").textContent = notGoing.length;
+    document.getElementById("list-going").innerHTML = going.length ? going.map(function(g) { return "<li><strong>" + g.name + "</strong> (" + g.count + " pax)</li>"; }).join("") : "<li class='empty'>Wala pang nakalista</li>";
+    document.getElementById("list-maybe").innerHTML = maybe.length ? maybe.map(function(g) { return "<li><strong>" + g.name + "</strong> (" + g.count + " pax)</li>"; }).join("") : "<li class='empty'>Wala pang nakalista</li>";
+    document.getElementById("list-not").innerHTML = notGoing.length ? notGoing.map(function(g) { return "<li>" + g.name + "</li>"; }).join("") : "<li class='empty'>Wala pang nakalista</li>";
+}
+
+function loadGuests() {
+    fetch(API_URL)
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            guestList = Array.isArray(data) ? data : [];
+            renderList();
+        })
+        .catch(function() {
+            renderList();
+        });
+}
+loadGuests();
+
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    var btn = document.getElementById("submitBtn");
+    btn.textContent = "Saving...";
+    btn.disabled = true;
+
+    var fn = document.getElementById("fname").value.trim();
+    var ln = document.getElementById("lname").value.trim();
+    var cnt = document.getElementById("guests").value;
+    var st = document.querySelector('input[name="attending"]:checked').value;
+
+    fetch(API_URL)
+        .then(function(r) { return r.json(); })
+        .then(function(latestData) {
+            var updatedList = Array.isArray(latestData) ? latestData : [];
+            updatedList.push({ name: fn + " " + ln, count: cnt, status: st });
+            return fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedList)
+            }).then(function() {
+                guestList = updatedList;
+                renderList();
+                var msg = document.getElementById("rsvp-msg");
+                msg.style.display = "block";
+                msg.innerHTML = "Salamat, <strong>" + fn + "</strong>! Nailista na ang sagot mo sa <strong>" + st + "</strong>.";
+                document.getElementById("rsvpForm").reset();
+                btn.textContent = "Submit RSVP";
+                btn.disabled = false;
+            });
+        })
+        .catch(function() {
+            alert("Nagkaroon ng error sa pag-save. Pakisubukan ulit.");
+            btn.textContent = "Submit RSVP";
+            btn.disabled = false;
+        });
+});
+
+var music = document.getElementById("bgMusic");
+var musicBtn = document.getElementById("musicBtn");
+var isPlaying = false;
+function toggleMusic() {
+    if (!music) return;
+    if (isPlaying) { music.pause(); musicBtn.textContent = "Play Music"; isPlaying = false; }
+    else { music.play(); musicBtn.textContent = "Pause Music"; isPlaying = true; }
+}
 </script>
+
 </body>
 </html>
