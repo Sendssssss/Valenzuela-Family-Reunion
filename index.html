@@ -5,108 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Valenzuela Family Reunion 2026</title>
 <link href="https://googleapis.com" rel="stylesheet">
-<script>
-const BLOB_ID = "ILAGAY_ANG_BLOB_ID_DITO";
-const API_URL = "https://jsonblob.com" + BLOB_ID;
-
-document.addEventListener("DOMContentLoaded", function() {
-    var target = new Date("2026-12-24T07:00:00+08:00").getTime();
-    function tick() {
-        var now = new Date().getTime();
-        var d = target - now;
-        var box = document.getElementById("countdown");
-        if (!box) return;
-        if (d <= 0) {
-            box.innerHTML = '<div style="font-family:\'Cormorant Garamond\',serif;font-size:2rem;letter-spacing:3px;">IT IS REUNION DAY!</div>';
-            return;
-        }
-        document.getElementById("days").textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
-        document.getElementById("hours").textContent = String(Math.floor((d % 86400000) / 3600000)).padStart(2, '0');
-        document.getElementById("minutes").textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, '0');
-        document.getElementById("seconds").textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, '0');
-    }
-    tick();
-    setInterval(tick, 1000);
-
-    var guestList = [];
-
-    function renderList() {
-        var going = guestList.filter(function(g) { return g.status === "Going"; });
-        var maybe = guestList.filter(function(g) { return g.status === "Maybe"; });
-        var notGoing = guestList.filter(function(g) { return g.status === "Not Going"; });
-
-        var totalPax = going.reduce(function(sum, g) { return sum + parseInt(g.count || 1, 10); }, 0);
-        document.getElementById("count-going").textContent = totalPax + " pax";
-        document.getElementById("count-maybe").textContent = maybe.length;
-        document.getElementById("count-not").textContent = notGoing.length;
-
-        document.getElementById("list-going").innerHTML = going.length
-            ? going.map(function(g) { return "<li><strong>" + g.name + "</strong> (" + g.count + " pax)</li>"; }).join("")
-            : "<li class='empty'>Wala pang nakalista</li>";
-        document.getElementById("list-maybe").innerHTML = maybe.length
-            ? maybe.map(function(g) { return "<li><strong>" + g.name + "</strong> (" + g.count + " pax)</li>"; }).join("")
-            : "<li class='empty'>Wala pang nakalista</li>";
-        document.getElementById("list-not").innerHTML = notGoing.length
-            ? notGoing.map(function(g) { return "<li>" + g.name + "</li>"; }).join("")
-            : "<li class='empty'>Wala pang nakalista</li>";
-    }
-
-    function loadGuests() {
-        if (BLOB_ID === "ILAGAY_ANG_BLOB_ID_DITO") {
-            guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
-            renderList();
-            return;
-        }
-        fetch(API_URL)
-            .then(function(res) { return res.ok ? res.json() : []; })
-            .then(function(data) {
-                guestList = Array.isArray(data) ? data : [];
-                renderList();
-            })
-            .catch(function() {
-                guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
-                renderList();
-            });
-    }
-
-    loadGuests();
-
-    document.getElementById("rsvpForm").addEventListener("submit", function(e) {
-        e.preventDefault();
-        var btn = document.getElementById("submitBtn");
-        btn.textContent = "Saving...";
-        btn.disabled = true;
-
-        var fn = document.getElementById("fname").value.trim();
-        var ln = document.getElementById("lname").value.trim();
-        var cnt = document.getElementById("guests").value;
-        var st = document.querySelector('input[name="attending"]:checked').value;
-
-        guestList.push({ name: fn + " " + ln, count: cnt, status: st });
-        localStorage.setItem("valenzuela_rsvp", JSON.stringify(guestList));
-
-        function finishSubmit() {
-            renderList();
-            var msg = document.getElementById("rsvp-msg");
-            msg.style.display = "block";
-            msg.innerHTML = "Salamat, <strong>" + fn + "</strong>! Nailista na ang sagot mo sa <strong>" + st + "</strong>.";
-            document.getElementById("rsvpForm").reset();
-            btn.textContent = "Submit RSVP";
-            btn.disabled = false;
-        }
-
-        if (BLOB_ID !== "ILAGAY_ANG_BLOB_ID_DITO") {
-            fetch(API_URL, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(guestList)
-            }).then(finishSubmit).catch(finishSubmit);
-        } else {
-            finishSubmit();
-        }
-    });
-});
-</script>
 <style>
 :root { --bg: #fcfaf7; --sand: #f4efe8; --dark: #2c2825; --muted: #6e665f; --gold: #a68966; --line: #e5ddd3; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -116,9 +14,9 @@ h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 400;
 .divider { width: 60px; height: 1px; background: var(--gold); margin: 22px auto; }
 .hero {
     min-height: 85vh; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px;
-    background: linear-gradient(rgba(28,25,23,0.58), rgba(28,25,23,0.68)), url('hero.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(28,25,23,0.52), rgba(28,25,23,0.65)), url('family.jpg') center/cover no-repeat;
 }
-.hero-sub { text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; margin-bottom: 14px; opacity: 0.9; }
+.hero-sub { text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; margin-bottom: 14px; opacity: 0.92; }
 .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.1; margin-bottom: 28px; }
 .countdown { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 8px; }
 .time-box { min-width: 72px; }
@@ -142,7 +40,7 @@ h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 400;
 .form-group { margin-bottom: 16px; }
 .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
 .form-group input, .form-group select { width: 100%; padding: 11px; border: 1px solid var(--line); background: white; font-family: inherit; font-size: 0.9rem; }
-.radio-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; font-size: 0.9rem; }
+.radio-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
 .radio-row label { text-transform: none; letter-spacing: 0; font-size: 0.92rem; display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .radio-row input { width: auto; }
 .btn-submit { width: 100%; background: var(--dark); color: white; padding: 14px; border: none; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; cursor: pointer; }
@@ -160,9 +58,68 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.8rem; color: var(-
 </style>
 </head>
 <body>
+<div id="app"></div>
+<script>
+const BLOB_ID = "ILAGAY_ANG_BLOB_ID_DITO";
+const API_URL = "https://jsonblob.com" + BLOB_ID;
 
-<div class="hero">
-    <div class="hero-sub">The Grand Family Gathering</div>
-    <h1>Valenzuela Family</h1>
-    <div class="countdown" id="countdown">
-        <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+document.getElementById("app").innerHTML = [
+  '<div class="hero">',
+    '<div class="hero-sub">The Grand Family Gathering</div>',
+    '<h1>Valenzuela Family</h1>',
+    '<div class="countdown" id="countdown">',
+      '<div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>',
+      '<div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>',
+      '<div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Min.</span></div>',
+      '<div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Secs.</span></div>',
+    '</div>',
+  '</div>',
+
+  '<div class="wrap">',
+    '<div class="divider"></div>',
+    '<h2 class="save-date">Save the Date</h2>',
+    '<div class="spaced-date">24th December 2026</div>',
+    '<p style="color:var(--muted);font-size:0.95rem;">As we gather together to celebrate love, faith, and family this Christmas Eve!</p>',
+    '<div class="divider"></div>',
+  '</div>',
+
+  '<div class="wrap" style="padding-top:0;">',
+    '<div class="venue-card">',
+      '<img src="https://wixstatic.com" alt="Alagad ni Maria Seminary" class="venue-img">',
+      '<p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);">Our Reunion Will Be Held At</p>',
+      '<h2 style="font-size:2.2rem;margin:6px 0;">Alagad ni Maria Seminary</h2>',
+      '<p style="color:var(--muted);font-size:0.9rem;">Bayugo-Buliran Rd., Brgy. San Isidro, Antipolo City, 1870 Rizal<br><strong>7:00 AM &ndash; 5:00 PM</strong></p>',
+      '<a href="https://google.com" target="_blank" class="btn-outline">View Location</a> ',
+      '<a href="https://alagadnimaria.org" target="_blank" class="btn-outline">Venue Info</a>',
+    '</div>',
+  '</div>',
+
+  '<div class="bg-sand"><div class="wrap">',
+    '<h2 style="font-size:2.4rem;">Attire</h2>',
+    '<p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-top:6px;">Color Guide</p>',
+    '<div class="swatches">',
+      '<div class="swatch-item"><div class="circle" style="background:#ffffff;"></div>White</div>',
+      '<div class="swatch-item"><div class="circle" style="background:#f3ead8;"></div>Cream</div>',
+    '</div>',
+    '<p style="font-size:0.92rem;max-width:520px;margin:0 auto;color:var(--muted);"><strong>ALL FAMILY MEMBERS:</strong> Smart Casual or Semi-Formal in <strong>WHITE</strong> or <strong>CREAM</strong>.<br><em>Please wear modest and comfortable attire suitable for the Holy Mass and seminary grounds.</em></p>',
+  '</div></div>',
+
+  '<div class="wrap">',
+    '<h2 style="font-size:2.4rem;">The Timeline</h2>',
+    '<div class="timeline-grid">',
+      '<div class="timeline-item"><div class="timeline-time">7:00 AM</div><div class="timeline-title">Arrival &amp; Breakfast</div></div>',
+      '<div class="timeline-item"><div class="timeline-time">8:30 AM</div><div class="timeline-title">Thanksgiving Mass</div></div>',
+      '<div class="timeline-item"><div class="timeline-time">10:30 AM</div><div class="timeline-title">Family Games</div></div>',
+      '<div class="timeline-item"><div class="timeline-time">12:00 PM</div><div class="timeline-title">Lunch &amp; Fellowship</div></div>',
+      '<div class="timeline-item"><div class="timeline-time">2:00 PM</div><div class="timeline-title">Program &amp; Raffle</div></div>',
+      '<div class="timeline-item"><div class="timeline-time">5:00 PM</div><div class="timeline-title">Closing &amp; Send-off</div></div>',
+    '</div>',
+  '</div>',
+
+  '<div class="bg-sand"><div class="wrap">',
+    '<h2 style="font-size:2.4rem;">RSVP &amp; Attendance List</h2>',
+    '<p style="font-size:0.9rem;color:var(--muted);max-width:480px;margin:10px auto 0;">I-submit ang iyong pangalan para makita ng pamilya kung sino ang makakadalo.</p>',
+    '<form class="rsvp-form" id="rsvpForm">',
+      '<div class="form-group"><label>First Name</label><input type="text" id="fname" required placeholder="Juan"></div>',
+      '<div class="form-group"><label>Last Name / Family Branch</label><input type="text" id="lname" required placeholder="Valenzuela"></div>',
+      '<div class="form-group"><label>Ilang katao (kasama ang bata)?</label><select id="guests"><option value="1">1 Person</option><option value="2">2 People</option><option value="3">3 People</option><option value="4">4 People</option><option value="5">5 People</option><option value="6">6 People</option></select></div>',
