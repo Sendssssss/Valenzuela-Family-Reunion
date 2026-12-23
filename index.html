@@ -4,289 +4,396 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Valenzuela Family Reunion 2026</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --primary: #b91c1c;
-            --secondary: #15803d;
-            --accent: #d97706;
-            --bg: #faf8f5;
-            --text: #1f2937;
-            --muted: #6b7280;
+            --bg-cream: #fcfaf7;
+            --bg-sand: #f4efe8;
+            --text-dark: #2c2825;
+            --text-muted: #6e665f;
+            --gold: #a68966;
+            --border-light: #e5ddd3;
         }
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
-        header {
-            background: linear-gradient(135deg, #991b1b 0%, #b91c1c 50%, #166534 100%);
-            color: white;
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+        .section {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 70px 24px;
             text-align: center;
-            padding: 60px 20px 80px;
         }
-        .badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
+        .divider {
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold);
+            margin: 24px auto;
         }
-        header h1 {
-            margin: 0;
-            font-size: 2.4rem;
-            line-height: 1.2;
-        }
-        header p {
-            font-size: 1.1rem;
-            margin-top: 12px;
-            opacity: 0.95;
-        }
-        .container {
-            max-width: 680px;
-            margin: -45px auto 40px;
-            padding: 0 16px;
-        }
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 28px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            border: 1px solid #f3f4f6;
-        }
-        h2 {
-            color: var(--primary);
-            font-size: 1.35rem;
-            margin-top: 0;
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 2px solid #fef3c7;
-            padding-bottom: 10px;
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-        .info-item {
-            background: #fffbeb;
-            padding: 14px 16px;
-            border-radius: 10px;
-            border-left: 4px solid var(--accent);
-        }
-        .info-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            color: var(--muted);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-        .info-value {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text);
-            margin-top: 2px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .info-sub {
-            font-size: 0.9rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-        .swatch {
-            display: inline-block;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            border: 1px solid #d1d5db;
-            vertical-align: middle;
-        }
-        .swatch-white {
-            background-color: #ffffff;
-        }
-        .swatch-cream {
-            background-color: #f5f5dc;
-        }
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        .btn {
-            flex: 1;
-            min-width: 200px;
-            display: inline-block;
-            background-color: var(--primary);
+        /* HERO SECTION */
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(rgba(28, 25, 23, 0.55), rgba(28, 25, 23, 0.65)),
+                        url('https://unsplash.com') center/cover no-repeat;
             color: white;
-            padding: 13px 20px;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            transition: opacity 0.2s;
+            padding: 40px 20px;
         }
-        .btn:hover {
+        .hero-sub {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 16px;
             opacity: 0.9;
         }
-        .btn-green {
-            background-color: var(--secondary);
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+        /* COUNTDOWN */
+        .countdown {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 10px;
+        }
+        .time-box {
+            min-width: 70px;
+        }
+        .time-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            display: block;
+            line-height: 1;
+        }
+        .time-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.85;
+        }
+        /* SAVE THE DATE */
+        .save-date-title {
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-style: italic;
+        }
+        .spaced-date {
+            font-size: clamp(1.3rem, 3vw, 1.9rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 20px 0;
+            font-weight: 300;
+        }
+        /* VENUE */
+        .venue-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            padding: 40px 24px;
+            margin-top: 20px;
+        }
+        .venue-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 28px;
+        }
+        .venue-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
         }
         .btn-outline {
-            background-color: white;
-            color: var(--text);
-            border: 1px solid #d1d5db;
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            border: 1px solid var(--text-dark);
+            color: var(--text-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: transparent;
         }
-        ul.schedule {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        .btn-outline:hover {
+            background: var(--text-dark);
+            color: white;
         }
-        ul.schedule li {
+        /* ATTIRE */
+        .bg-sand {
+            background-color: var(--bg-sand);
+            max-width: 100%;
+        }
+        .swatches {
             display: flex;
-            padding: 12px 0;
-            border-bottom: 1px solid #f3f4f6;
+            justify-content: center;
+            gap: 30px;
+            margin: 24px 0;
         }
-        ul.schedule li:last-child {
-            border-bottom: none;
+        .swatch-item {
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
-        .time {
-            font-weight: 700;
-            color: var(--primary);
-            width: 95px;
-            flex-shrink: 0;
+        .circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            border: 1px solid #d6cfc7;
         }
-        .activity {
-            color: var(--text);
+        /* TIMELINE */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            margin-top: 36px;
+        }
+        .timeline-item {
+            padding: 20px 10px;
+            border-top: 1px solid var(--border-light);
+        }
+        .timeline-time {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .timeline-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+        }
+        /* NOTES & FAQ */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .note-box h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .note-box p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .faq-list {
+            text-align: left;
+            max-width: 680px;
+            margin: 30px auto 0;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border-light);
+            padding: 20px 0;
+        }
+        .faq-item h4 {
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .faq-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        /* RSVP FORM */
+        .rsvp-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            background: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+        .radio-group {
+            display: flex;
+            gap: 24px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        .btn-submit {
+            width: 100%;
+            background: var(--text-dark);
+            color: white;
+            padding: 14px;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #rsvp-msg {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            background: var(--bg-sand);
+            text-align: center;
+            font-size: 0.9rem;
         }
         footer {
             text-align: center;
-            padding: 20px;
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-        @media (min-width: 600px) {
-            .info-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .full-width {
-                grid-column: span 2;
-            }
+            padding: 40px 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-light);
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="badge">Christmas Eve Gathering</div>
-        <h1>Valenzuela Family Reunion 2026</h1>
-        <p>"Paskong Pinoy: Sama-sama, Masaya, Pamilyang Nagkakaisa!"</p>
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-sub">The Grand Family Gathering</div>
+        <h1>Valenzuela Family</h1>
+        <div class="countdown" id="countdown">
+            <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+            <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+            <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Min.</span></div>
+            <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Secs.</span></div>
+        </div>
     </header>
 
-    <div class="container">
-        <!-- Detalye ng Event -->
-        <div class="card">
-            <h2>&#128197; Detalye ng Pagtitipon</h2>
-            <div class="info-grid">
-                <div class="info-item">
-                    <div class="info-label">Petsa</div>
-                    <div class="info-value">December 24, 2026</div>
-                    <div class="info-sub">Huwebes (Bisperas ng Pasko)</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Oras</div>
-                    <div class="info-value">7:00 AM &ndash; 5:00 PM</div>
-                    <div class="info-sub">Whole Day Fellowship</div>
-                </div>
-                <div class="info-item full-width">
-                    <div class="info-label">Dress Code</div>
-                    <div class="info-value">
-                        White or Cream
-                        <span class="swatch swatch-white" title="White"></span>
-                        <span class="swatch swatch-cream" title="Cream"></span>
-                    </div>
-                    <div class="info-sub">Maayos at komportableng kasuotan (angkop sa seminaryo)</div>
-                </div>
-                <div class="info-item full-width">
-                    <div class="info-label">Lugar / Venue</div>
-                    <div class="info-value">Alagad ni Maria Seminary</div>
-                    <div class="info-sub">Bayugo-Buliran Rd., Brgy. San Isidro, Antipolo City, 1870 Rizal</div>
-                </div>
-            </div>
+    <!-- SAVE THE DATE -->
+    <section class="section">
+        <div class="divider"></div>
+        <h2 class="save-date-title">Save the Date</h2>
+        <div class="spaced-date">24th December 2026</div>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">As we gather together to celebrate love, faith, and family this Christmas Eve!</p>
+        <div class="divider"></div>
+    </section>
 
-            <div class="btn-group">
-                <a href="https://google.com" target="_blank" class="btn btn-green">&#128205; Buksan sa Google Maps</a>
-                <a href="https://alagadnimaria.org" target="_blank" class="btn btn-outline">&#127968; Tingnan ang Venue Website</a>
-            </div>
-        </div>
+    <!-- VENUE SECTION -->
+    <section class="section" style="padding-top: 0;">
+        <div class="venue-card">
+            <img src="https://wixstatic.com" alt="Alagad ni Maria Seminary" class="venue-img">
+            <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted);">Our Reunion Will Be Held At</p>
+            <h2>Alagad ni Maria Seminary</h2>
+Use code with caution.
+Bayugo-Buliran Rd., Brgy. San Isidro, Antipolo City, 1870 Rizal
+View Location
+Venue Info
 
-        <!-- Programa -->
-        <div class="card">
-            <h2>&#9200; Programa / Schedule</h2>
-            <ul class="schedule">
-                <li>
-                    <span class="time">7:00 AM</span>
-                    <span class="activity">Arrival, Registration at Almusal</span>
-                </li>
-                <li>
-                    <span class="time">8:30 AM</span>
-                    <span class="activity">Thanksgiving Mass / Opening Prayer</span>
-                </li>
-                <li>
-                    <span class="time">10:00 AM</span>
-                    <span class="activity">Welcome Remarks at Family Roll Call</span>
-                </li>
-                <li>
-                    <span class="time">10:30 AM</span>
-                    <span class="activity">Palaro para sa mga Bata at Matatanda</span>
-                </li>
-                <li>
-                    <span class="time">12:00 PM</span>
-                    <span class="activity">Tanghalian (Salo-salo / Potluck)</span>
-                </li>
-                <li>
-                    <span class="time">1:30 PM</span>
-                    <span class="activity">Christmas Presentation, Exchange Gift at Raffle</span>
-                </li>
-                <li>
-                    <span class="time">4:00 PM</span>
-                    <span class="activity">Family Picture Taking at Merienda</span>
-                </li>
-                <li>
-                    <span class="time">5:00 PM</span>
-                    <span class="activity">Closing Prayer at Uwian (Para sa Noche Buena)</span>
-                </li>
-            </ul>
-        </div>
+Attire
+Color Guide
+White
 
-        <!-- RSVP & Paalala -->
-        <div class="card">
-            <h2>&#127873; Paalala at Attendance (RSVP)</h2>
-            <p>Mangyaring magsuot ng <strong>White o Cream</strong> na maayos at komportableng damit para sa ating Misa at picture taking. Huwag kalimutang kumpirmahin ang iyong pagdalo para sa bilang ng pagkain.</p>
-            <div class="btn-group">
-                <!-- Palitan ang '#' ng actual Google Form link kung meron -->
-                <a href="#" target="_blank" class="btn">&#9989; Kumpirmahin ang Pagdalo (RSVP)</a>
-            </div>
-        </div>
-    </div>
 
-    <footer>
-        <p>Kita-kits mga kapamilya sa Antipolo! Maligayang Pasko sa ating lahat.</p>
-    </footer>
 
-</body>
-</html>
+Cream
+
+Smart Casual or Semi-Formal in WHITE or CREAM.
+The Timeline
+
+
+7:00 AM
+Arrival & Breakfast
+
+
+8:30 AM
+Thanksgiving Mass
+
+
+10:30 AM
+Family Games
+
+
+12:00 PM
+Lunch & Fellowship
+
+
+2:00 PM
+Program & Raffle
+
+
+5:00 PM
+Closing & Send-off
+
+Reverent Grounds
+Since we are celebrating inside a seminary, we kindly ask everyone to keep our surroundings clean, peaceful, and respectful during the Holy Mass.
+Snap & Share
+Help us capture every joyful moment! Please use our official family hashtag when posting photos on social media:
+
+FAQs
+
+
+When should we arrive at the venue?
+Registration and breakfast start at 7:00 AM. We encourage everyone to arrive early before the Thanksgiving Mass begins.
+What should we wear?
+Please come in White or Cream attire. Modest, comfortable clothing and footwear are recommended for walking around the seminary grounds.
+When will the program end?
+The program strictly ends at 5:00 PM so every household can travel home safely in time for Christmas Eve Noche Buena.
+RSVP
+The favor of your reply is requested until December 15, 2026 so we can finalize headcount and food arrangements.
+First Name
+Last Name / Family Branch
+Number of Attendees (including kids)
+See you at the Reunion?
+ Going
+ Not Going
+Submit RSVP
+
+
+Valenzuela Family Reunion 2026 • Alagad ni Maria Seminary, Antipolo
+// Live Countdown to Dec 24, 2026 7:00 AM
+const targetDate = new Date("December 24, 2026 07:00:00").getTime();
+setInterval(function() {
+const now = new Date().getTime();
+const diff = targetDate - now;
+if (diff > 0) {
+document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+document.getElementById("hours").innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+document.getElementById("minutes").innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+document.getElementById("seconds").innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+}
+}, 1000);
+// Simple RSVP Confirmation
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+e.preventDefault();
+const fname = document.getElementById("fname").value;
+const status = document.querySelector('input[name="attending"]:checked').value;
+const msg = document.getElementById("rsvp-msg");
+msg.style.display = "block";
+msg.innerHTML = "Salamat, " + fname + "! Na-record na ang iyong sagot (" + status + "). Kita-kits sa December 24!";
+this.reset();
+});
