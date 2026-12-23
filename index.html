@@ -6,6 +6,9 @@
 <title>Valenzuela Family Reunion 2026</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <script>
+const BLOB_ID = "01a2a0fe-44fc-7145-b399-b941ed76bbbe"; 
+const API_URL = "https://jsonblob.com" + BLOB_ID;
+
 document.addEventListener("DOMContentLoaded", function() {
     var target = new Date("2026-12-24T07:00:00+08:00").getTime();
     function tick() {
@@ -25,16 +28,80 @@ document.addEventListener("DOMContentLoaded", function() {
     tick();
     setInterval(tick, 1000);
 
+    let guestList = [];
+
+    function renderList() {
+        const goingEl = document.getElementById("list-going");
+        const maybeEl = document.getElementById("list-maybe");
+        const notEl = document.getElementById("list-not");
+        
+        const going = guestList.filter(g => g.status === "Going");
+        const maybe = guestList.filter(g => g.status === "Maybe");
+        const notGoing = guestList.filter(g => g.status === "Not Going");
+
+        const totalHeadcount = going.reduce((sum, g) => sum + parseInt(g.count || 1), 0);
+        document.getElementById("count-going").textContent = totalHeadcount + " pax";
+        document.getElementById("count-maybe").textContent = maybe.length;
+        document.getElementById("count-not").textContent = notGoing.length;
+
+        goingEl.innerHTML = going.length ? going.map(g => `<li><strong>${g.name}</strong> (${g.count} pax)</li>`).join("") : "<li class='empty'>Wala pang nakalista</li>";
+        maybeEl.innerHTML = maybe.length ? maybe.map(g => `<li><strong>${g.name}</strong> (${g.count} pax)</li>`).join("") : "<li class='empty'>Wala pang nakalista</li>";
+        notEl.innerHTML = notGoing.length ? notGoing.map(g => `<li>${g.name}</li>`).join("") : "<li class='empty'>Wala pang nakalista</li>";
+    }
+
+    async function loadGuests() {
+        if (BLOB_ID === "ILAGAY_ANG_BLOB_ID_DITO") {
+            guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
+            renderList();
+            return;
+        }
+        try {
+            const res = await fetch(API_URL);
+            if (res.ok) {
+                guestList = await res.json();
+                renderList();
+            }
+        } catch (e) {
+            guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
+            renderList();
+        }
+    }
+
+    loadGuests();
+
     var form = document.getElementById("rsvpForm");
     if (form) {
-        form.addEventListener("submit", function(e) {
+        form.addEventListener("submit", async function(e) {
             e.preventDefault();
-            var fn = document.getElementById("fname").value;
+            var btn = document.getElementById("submitBtn");
+            btn.textContent = "Saving...";
+            btn.disabled = true;
+
+            var fn = document.getElementById("fname").value.trim();
+            var ln = document.getElementById("lname").value.trim();
+            var cnt = document.getElementById("guests").value;
             var st = document.querySelector('input[name="attending"]:checked').value;
+
+            guestList.push({ name: fn + " " + ln, count: cnt, status: st });
+            localStorage.setItem("valenzuela_rsvp", JSON.stringify(guestList));
+
+            if (BLOB_ID !== "ILAGAY_ANG_BLOB_ID_DITO") {
+                try {
+                    await fetch(API_URL, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(guestList)
+                    });
+                } catch (err) {}
+            }
+
+            renderList();
             var msg = document.getElementById("rsvp-msg");
             msg.style.display = "block";
-            msg.innerHTML = "Salamat, <strong>" + fn + "</strong>! Na-record na ang iyong sagot (<strong>" + st + "</strong>). Kita-kits bukas!";
+            msg.innerHTML = "Salamat, <strong>" + fn + "</strong>! Nailista na ang sagot mo sa <strong>" + st + "</strong>.";
             form.reset();
+            btn.textContent = "Submit RSVP";
+            btn.disabled = false;
         });
     }
 });
@@ -48,7 +115,7 @@ h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 400;
 .divider { width: 60px; height: 1px; background: var(--gold); margin: 22px auto; }
 .hero {
     min-height: 85vh; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px;
-    background: linear-gradient(rgba(28,25,23,0.58), rgba(28,25,23,0.68)), url('hero.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(28,25,23,0.58), rgba(28,25,23,0.68)), url('family.jpg') center/cover no-repeat;
 }
 .hero-sub { text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; margin-bottom: 14px; opacity: 0.9; }
 .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.1; margin-bottom: 28px; }
@@ -70,75 +137,32 @@ h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 400;
 .timeline-item { padding: 18px 10px; border-top: 1px solid var(--line); }
 .timeline-time { font-weight: 600; color: var(--gold); font-size: 0.85rem; letter-spacing: 1.5px; margin-bottom: 6px; }
 .timeline-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; }
-.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
-.note-box h3 { font-size: 1.6rem; margin-bottom: 8px; }
-.note-box p { font-size: 0.88rem; color: var(--muted); }
-.faq-list { text-align: left; max-width: 680px; margin: 26px auto 0; }
-.faq-item { border-bottom: 1px solid var(--line); padding: 18px 0; }
-.faq-item h4 { font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
-.faq-item p { font-size: 0.9rem; color: var(--muted); }
 .rsvp-form { max-width: 480px; margin: 26px auto 0; text-align: left; }
 .form-group { margin-bottom: 16px; }
 .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
 .form-group input, .form-group select { width: 100%; padding: 11px; border: 1px solid var(--line); background: white; font-family: inherit; font-size: 0.9rem; }
+.radio-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; font-size: 0.9rem; }
+.radio-row label { text-transform: none; letter-spacing: 0; font-size: 0.92rem; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.radio-row input { width: auto; }
 .btn-submit { width: 100%; background: var(--dark); color: white; padding: 14px; border: none; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; cursor: pointer; }
 #rsvp-msg { display: none; margin-top: 14px; padding: 14px; background: white; border: 1px solid var(--line); text-align: center; font-size: 0.9rem; }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 36px; text-align: left; }
+.board-col { background: white; border: 1px solid var(--line); padding: 20px; }
+.board-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+.board-head h3 { font-size: 1.4rem; }
+.badge-count { font-size: 0.75rem; background: var(--sand); padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+.guest-ul { list-style: none; font-size: 0.88rem; }
+.guest-ul li { padding: 6px 0; border-bottom: 1px dashed #eee; }
+.guest-ul li:last-child { border-bottom: none; }
+.guest-ul li.empty { color: var(--muted); font-style: italic; }
 footer { text-align: center; padding: 36px 20px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
 
 <header class="hero">
-    <div class="hero-sub">The SUPERFAMILY Gathering</div>
+    <div class="hero-sub">The Grand Family Gathering</div>
     <h1>Valenzuela Family</h1>
     <div class="countdown" id="countdown">
         <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
         <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
-        <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Min.</span></div>
-        <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Secs.</span></div>
-    </div>
-</header>
-
-<div class="wrap">
-    <div class="divider"></div>
-    <h2 class="save-date">Save the Date</h2>
-    <div class="spaced-date">24th December 2026</div>
-    <p style="color:var(--muted);font-size:0.95rem;">As we gather together to celebrate love, faith, and family this Christmas Eve!</p>
-    <div class="divider"></div>
-</div>
-
-<div class="wrap" style="padding-top:0;">
-    <div class="venue-card">
-        <img src="https://wixstatic.com" alt="Alagad ni Maria Seminary" class="venue-img">
-        <p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);">Our Reunion Will Be Held At</p>
-        <h2 style="font-size:2.2rem;margin:6px 0;">Alagad ni Maria Seminary</h2>
-        <p style="color:var(--muted);font-size:0.9rem;">Bayugo-Buliran Rd., Brgy. San Isidro, Antipolo City, 1870 Rizal<br><strong>7:00 AM &ndash; 5:00 PM</strong></p>
-        <a href="https://google.com" target="_blank" class="btn-outline">View Location</a>
-        <a href="https://alagadnimaria.org" target="_blank" class="btn-outline" style="margin-left:8px;">Venue Info</a>
-    </div>
-</div>
-
-<div class="bg-sand">
-    <div class="wrap">
-        <h2 style="font-size:2.4rem;">Attire</h2>
-        <p style="font-size:0.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-top:6px;">Color Guide</p>
-        <div class="swatches">
-            <div class="swatch-item"><div class="circle" style="background:#ffffff;"></div>White</div>
-            <div class="swatch-item"><div class="circle" style="background:#f3ead8;"></div>Cream</div>
-        </div>
-        <p style="font-size:0.92rem;max-width:520px;margin:0 auto;color:var(--muted);">
-            <strong>ALL FAMILY MEMBERS:</strong> Smart Casual or Semi-Formal in <strong>WHITE</strong> or <strong>CREAM</strong>.<br>
-            <em>Please wear modest and comfortable attire suitable for the Holy Mass and seminary grounds.</em>
-        </p>
-    </div>
-</div>
-
-<div class="wrap">
-    <h2 style="font-size:2.4rem;">The Timeline</h2>
-    <div class="timeline-grid">
-        <div class="timeline-item"><div class="timeline-time">7:00 AM</div><div class="timeline-title">Arrival &amp; Breakfast</div></div>
-        <div class="timeline-item"><div class="timeline-time">8:30 AM</div><div class="timeline-title">Thanksgiving Mass</div></div>
-        <div class="timeline-item"><div class="timeline-time">10:30 AM</div><div class="timeline-title">Family Games</div></div>
-        <div class="timeline-item"><div class="timeline-time">12:00 PM</div><div class="timeline-title">Lunch &amp; Fellowship</div></div>
-        <div class="timeline-item"><div class="timeline-time">2:00 PM</div><div class="timeline-title">Program &amp; Raffle</div></div>
-        <div class="timeline-item"><div class="timeline-time">5:00 PM</div><div class="timeline-title">Closing &amp; Send-off</div></div>
