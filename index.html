@@ -229,7 +229,7 @@ function renderList() {
     document.getElementById("list-not").innerHTML = notGoing.length ? notGoing.map(function(g) { return "<li>" + g.name + "</li>"; }).join("") : "<li class='empty'>Wala pang nakalista</li>";
 }
 
-if (BLOB_ID === "ILAGAY_ANG_BLOB_ID_DITO") {
+if (BLOB_ID === "01a2a0fe-44fc-7145-b399-b941ed76bbbe") {
     guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
     renderList();
 } else {
