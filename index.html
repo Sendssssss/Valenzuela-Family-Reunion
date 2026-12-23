@@ -6,7 +6,7 @@
 <title>Valenzuela Family Reunion 2026</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <script>
-const BLOB_ID = "01a2a0fe-44fc-7145-b399-b941ed76bbbe"; 
+const BLOB_ID = "ILAGAY_ANG_BLOB_ID_DITO";
 const API_URL = "https://jsonblob.com" + BLOB_ID;
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -28,82 +28,83 @@ document.addEventListener("DOMContentLoaded", function() {
     tick();
     setInterval(tick, 1000);
 
-    let guestList = [];
+    var guestList = [];
 
     function renderList() {
-        const goingEl = document.getElementById("list-going");
-        const maybeEl = document.getElementById("list-maybe");
-        const notEl = document.getElementById("list-not");
-        
-        const going = guestList.filter(g => g.status === "Going");
-        const maybe = guestList.filter(g => g.status === "Maybe");
-        const notGoing = guestList.filter(g => g.status === "Not Going");
+        var going = guestList.filter(function(g) { return g.status === "Going"; });
+        var maybe = guestList.filter(function(g) { return g.status === "Maybe"; });
+        var notGoing = guestList.filter(function(g) { return g.status === "Not Going"; });
 
-        const totalHeadcount = going.reduce((sum, g) => sum + parseInt(g.count || 1), 0);
-        document.getElementById("count-going").textContent = totalHeadcount + " pax";
+        var totalPax = going.reduce(function(sum, g) { return sum + parseInt(g.count || 1, 10); }, 0);
+        document.getElementById("count-going").textContent = totalPax + " pax";
         document.getElementById("count-maybe").textContent = maybe.length;
         document.getElementById("count-not").textContent = notGoing.length;
 
-        goingEl.innerHTML = going.length ? going.map(g => `<li><strong>${g.name}</strong> (${g.count} pax)</li>`).join("") : "<li class='empty'>Wala pang nakalista</li>";
-        maybeEl.innerHTML = maybe.length ? maybe.map(g => `<li><strong>${g.name}</strong> (${g.count} pax)</li>`).join("") : "<li class='empty'>Wala pang nakalista</li>";
-        notEl.innerHTML = notGoing.length ? notGoing.map(g => `<li>${g.name}</li>`).join("") : "<li class='empty'>Wala pang nakalista</li>";
+        document.getElementById("list-going").innerHTML = going.length
+            ? going.map(function(g) { return "<li><strong>" + g.name + "</strong> (" + g.count + " pax)</li>"; }).join("")
+            : "<li class='empty'>Wala pang nakalista</li>";
+        document.getElementById("list-maybe").innerHTML = maybe.length
+            ? maybe.map(function(g) { return "<li><strong>" + g.name + "</strong> (" + g.count + " pax)</li>"; }).join("")
+            : "<li class='empty'>Wala pang nakalista</li>";
+        document.getElementById("list-not").innerHTML = notGoing.length
+            ? notGoing.map(function(g) { return "<li>" + g.name + "</li>"; }).join("")
+            : "<li class='empty'>Wala pang nakalista</li>";
     }
 
-    async function loadGuests() {
+    function loadGuests() {
         if (BLOB_ID === "ILAGAY_ANG_BLOB_ID_DITO") {
             guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
             renderList();
             return;
         }
-        try {
-            const res = await fetch(API_URL);
-            if (res.ok) {
-                guestList = await res.json();
+        fetch(API_URL)
+            .then(function(res) { return res.ok ? res.json() : []; })
+            .then(function(data) {
+                guestList = Array.isArray(data) ? data : [];
                 renderList();
-            }
-        } catch (e) {
-            guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
-            renderList();
-        }
+            })
+            .catch(function() {
+                guestList = JSON.parse(localStorage.getItem("valenzuela_rsvp") || "[]");
+                renderList();
+            });
     }
 
     loadGuests();
 
-    var form = document.getElementById("rsvpForm");
-    if (form) {
-        form.addEventListener("submit", async function(e) {
-            e.preventDefault();
-            var btn = document.getElementById("submitBtn");
-            btn.textContent = "Saving...";
-            btn.disabled = true;
+    document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        var btn = document.getElementById("submitBtn");
+        btn.textContent = "Saving...";
+        btn.disabled = true;
 
-            var fn = document.getElementById("fname").value.trim();
-            var ln = document.getElementById("lname").value.trim();
-            var cnt = document.getElementById("guests").value;
-            var st = document.querySelector('input[name="attending"]:checked').value;
+        var fn = document.getElementById("fname").value.trim();
+        var ln = document.getElementById("lname").value.trim();
+        var cnt = document.getElementById("guests").value;
+        var st = document.querySelector('input[name="attending"]:checked').value;
 
-            guestList.push({ name: fn + " " + ln, count: cnt, status: st });
-            localStorage.setItem("valenzuela_rsvp", JSON.stringify(guestList));
+        guestList.push({ name: fn + " " + ln, count: cnt, status: st });
+        localStorage.setItem("valenzuela_rsvp", JSON.stringify(guestList));
 
-            if (BLOB_ID !== "ILAGAY_ANG_BLOB_ID_DITO") {
-                try {
-                    await fetch(API_URL, {
-                        method: "PUT",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(guestList)
-                    });
-                } catch (err) {}
-            }
-
+        function finishSubmit() {
             renderList();
             var msg = document.getElementById("rsvp-msg");
             msg.style.display = "block";
             msg.innerHTML = "Salamat, <strong>" + fn + "</strong>! Nailista na ang sagot mo sa <strong>" + st + "</strong>.";
-            form.reset();
+            document.getElementById("rsvpForm").reset();
             btn.textContent = "Submit RSVP";
             btn.disabled = false;
-        });
-    }
+        }
+
+        if (BLOB_ID !== "ILAGAY_ANG_BLOB_ID_DITO") {
+            fetch(API_URL, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(guestList)
+            }).then(finishSubmit).catch(finishSubmit);
+        } else {
+            finishSubmit();
+        }
+    });
 });
 </script>
 <style>
@@ -115,7 +116,7 @@ h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 400;
 .divider { width: 60px; height: 1px; background: var(--gold); margin: 22px auto; }
 .hero {
     min-height: 85vh; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px;
-    background: linear-gradient(rgba(28,25,23,0.58), rgba(28,25,23,0.68)), url('family.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(28,25,23,0.58), rgba(28,25,23,0.68)), url('hero.jpg') center/cover no-repeat;
 }
 .hero-sub { text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; margin-bottom: 14px; opacity: 0.9; }
 .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.1; margin-bottom: 28px; }
@@ -146,7 +147,7 @@ h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 400;
 .radio-row input { width: auto; }
 .btn-submit { width: 100%; background: var(--dark); color: white; padding: 14px; border: none; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; cursor: pointer; }
 #rsvp-msg { display: none; margin-top: 14px; padding: 14px; background: white; border: 1px solid var(--line); text-align: center; font-size: 0.9rem; }
-.board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 36px; text-align: left; }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 36px; text-align: left; }
 .board-col { background: white; border: 1px solid var(--line); padding: 20px; }
 .board-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
 .board-head h3 { font-size: 1.4rem; }
@@ -160,9 +161,8 @@ footer { text-align: center; padding: 36px 20px; font-size: 0.8rem; color: var(-
 </head>
 <body>
 
-<header class="hero">
+<div class="hero">
     <div class="hero-sub">The Grand Family Gathering</div>
     <h1>Valenzuela Family</h1>
     <div class="countdown" id="countdown">
         <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
-        <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
